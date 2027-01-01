@@ -53,6 +53,7 @@ def main():
         "--turnstile", action="store_true", help="enable pam_turnstile.so module"
     )
     parser.add_argument("--sssd", action="store_true", help="enable sssd.so module")
+    parser.add_argument("--mkhomedir", action="store_true", help="enable pam_mkhomedir.so or pam_oddjob_mkhomedir.so modules")
     parser.add_argument(
         "--encrypt",
         choices=["md5", "sha256", "sha512", "blowfish", "gost_yescrypt", "yescrypt"],
