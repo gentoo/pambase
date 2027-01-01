@@ -12,6 +12,12 @@ session		[success=1 default=ignore]	pam_krb5.so {{ debug }} ignore_root try_firs
 session		[success=1 default=ignore]	pam_systemd_home.so
 {% endif %}
 
+{% if mkhomedir and selinux %}
+session		optional	pam_oddjob_mkhomedir.so
+{% elif mkhomedir %}
+session		optional	pam_mkhomedir.so {{ debug }}
+{% endif %}
+
 session		required	pam_unix.so {{ debug }}
 
 {% if sssd %}
